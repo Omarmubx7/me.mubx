@@ -1,13 +1,5 @@
 {
   "snyk.advanced.autoSelectOrganization": true,
-  "workbench.colorCustomizations": {
-    "titleBar.activeBackground": "#FCEBFE",
-    "titleBar.inactiveBackground": "#FCEBFE",
-    "titleBar.activeForeground": "#1e1e1e",
-    "titleBar.inactiveForeground": "#6d6c6f",
-    "statusBar.background": "#FCEBFE",
-    "statusBar.foreground": "#1e1e1e",
-    "activityBar.background": "#223204"
-},
+  "workbench.colorCustomizations": {},
   "workbench.experimental.modernUI": false
 }

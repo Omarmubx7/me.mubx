@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Enable static export for Cloudflare Pages
+  output: 'export',
+  
   trailingSlash: false,
   compress: true, // Enable Gzip/Brotli
   webpack: (config, { isServer }) => {
@@ -17,6 +20,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60,
+    unoptimized: true, // Required for static export on Cloudflare Pages
   },
   async headers() {
     return [
