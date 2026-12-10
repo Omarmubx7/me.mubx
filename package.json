@@ -52,7 +52,8 @@
     "lighthouse": "^13.0.3",
     "puppeteer": "^22.12.1",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.160.1"
   },
   "browserslist": [
     "last 2 versions",

@@ -226,7 +226,7 @@ const projectsList: Project[] = [
         description: "A comprehensive website for the Jordan National Football Team's historic debut at the 2026 FIFA World Cup, featuring match schedules, squad profiles, kit collections, and team history.",
         tech: ['Next.js', 'React', 'Tailwind', 'Framer Motion'],
         links: { live: 'https://jordan-jfa.vercel.app/' },
-        logo: '/images/jordan-fa-logo.png',
+        logo: '/images/jordan-fa-logo.svg',
         metrics: 'Historic Debut',
         verified_outcome: 'Live & Active',
         timeframe: '2 weeks',

@@ -1,4 +1,6 @@
 allowBuilds:
+  esbuild: set this to true or false
   puppeteer: false
   sharp: false
   unrs-resolver: false
+  workerd: set this to true or false
