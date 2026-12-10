@@ -1,21 +1,27 @@
-import Hero from '@/components/Hero'
-import About from '@/components/About'
-import dynamic from 'next/dynamic'
-import Stack from '@/components/Stack'
-import Contact from '@/components/Contact'
-
-const ProjectShowcase = dynamic(() => import('@/components/ProjectShowcase'), {
-  loading: () => <div className="h-96 w-full animate-pulse bg-muted/20" />,
-})
+import Achievement from '@/components/story/Achievement'
+import Badge from '@/components/story/Badge'
+import Bookshelf from '@/components/story/Bookshelf'
+import Campus from '@/components/story/Campus'
+import Gallery from '@/components/story/Gallery'
+import Million from '@/components/story/Million'
+import Now from '@/components/story/Now'
+import SeventhGrade from '@/components/story/SeventhGrade'
+import Split from '@/components/story/Split'
+import Wall from '@/components/story/Wall'
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <About />
-      <ProjectShowcase />
-      <Stack />
-      <Contact />
+      <Wall />
+      <Badge />
+      <SeventhGrade />
+      <Million />
+      <Split />
+      <Campus />
+      <Bookshelf />
+      <Gallery />
+      <Achievement />
+      <Now />
     </>
   )
 }

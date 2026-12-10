@@ -1,23 +1,22 @@
 {
-    "name": "mubx.dev | Full Stack Developer",
-    "short_name": "mubx",
-    "description": "Portfolio of Omar Mubaidin - Full Stack Developer & CS Student",
-    "start_url": "/",
-    "display": "standalone",
-    "background_color": "#050505",
-    "theme_color": "#FF2E2E",
-    "icons": [
-        {
-            "src": "/mubxnewlogo.png",
-            "sizes": "any",
-            "type": "image/png",
-            "purpose": "any maskable"
-        },
-        {
-            "src": "/brand-icon.png",
-            "sizes": "128x128",
-            "type": "image/png"
-        }
-    ],
-    "orientation": "portrait"
+  "name": "Omar Mubaidin",
+  "short_name": "Omar",
+  "description": "Omar Mubaidin, web developer and CS student in Amman",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141112",
+  "theme_color": "#DC0D31",
+  "icons": [
+    {
+      "src": "/mubxnewlogo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand-icon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
 }

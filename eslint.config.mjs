@@ -5,15 +5,15 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-    "next.lock/**",
-  ]),
+  {
+    rules: {
+      // Static export: images are already sized and compressed, so next/image adds nothing.
+      "@next/next/no-img-element": "off",
+      // Full page loads on purpose, so every page boots its own scroll story cleanly.
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".kilo/**", "videos/**", "mubx media/**"]),
 ]);
 
 export default eslintConfig;
