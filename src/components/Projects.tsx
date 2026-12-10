@@ -45,6 +45,7 @@ export default function Projects() {
             case 'trujo':
             case 'mubxai':
             case 'mubxbot':
+            case 'htu-bridge':
             case 'htu-martial-arts':
                 return 'systems';
             case 'blob-jo':

@@ -41,6 +41,7 @@ const getFilterCategory = (slug: string): string => {
         case 'trujo':
         case 'mubxai':
         case 'mubxbot':
+        case 'htu-bridge':
         case 'htu-martial-arts':
             return 'systems';
         case 'blob-jo':

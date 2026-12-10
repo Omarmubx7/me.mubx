@@ -33,6 +33,7 @@ const projectScreenshots: Record<string, string> = {
     trujo: '/images/projects/trujo.png',
     mubxai: '/images/projects/mubxai.png',
     mubxbot: '/images/projects/mubxbot.png',
+    'htu-bridge': '/images/projects/htu-bridge.png',
     aqabwi: '/images/projects/aqabwi.png',
     'men-only-show': '/images/projects/men-only-show.png',
     'the-glorious-page': '/images/projects/the-glorious-page.png',

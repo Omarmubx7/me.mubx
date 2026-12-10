@@ -41,6 +41,24 @@ const projectsList: Project[] = [
         }
     },
     {
+        slug: 'htu-bridge',
+        title: 'HTU Bridge',
+        description: 'A free browser extension for HTU students: it turns their eLearning course into one study file for the AI they already use, with every Pass, Merit and Distinction criterion in one table.',
+        tech: ['JavaScript', 'Manifest V3', 'pdf.js', 'Vite', 'GSAP', 'Three.js'],
+        links: { live: 'https://bridge.mubx.dev/' },
+        logo: '/images/htu-bridge-logo.svg',
+        metrics: 'Live on Firefox',
+        verified_outcome: 'Published Extension',
+        timeframe: '1 week',
+        category: { en: 'Browser Extension', icon: '🎓', color: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20' },
+        caseStudy: {
+            problem: 'HTU students had no easy way to give an AI their whole course: lectures, briefs and grading criteria sit across dozens of pages and files.',
+            role: 'Product Designer & Developer',
+            solution: 'Built a privacy-first Manifest V3 extension that reads the course in the student\'s own signed-in browser, one page at a time, converts PDF, Word and PowerPoint to text, and outputs one Markdown file with a study prompt. Nothing is uploaded.',
+            outcome: 'Published on Firefox Add-ons, with a bilingual English and Arabic landing site at bridge.mubx.dev.',
+        }
+    },
+    {
         slug: 'mubxai',
         title: 'MUBXAI',
         description: 'A real-time GPA calculator and course tracking tool designed specifically for HTU students with local data persistence.',
