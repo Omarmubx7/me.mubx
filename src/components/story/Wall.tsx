@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { gsap, isLowPower, motionOn, whenFree } from '@/hooks/useScrollStory'
+import { gsap, isLowPower, motionOn, warmUp } from '@/hooks/useScrollStory'
 import { wallCover } from './wallState'
 
 /* The ribbed red wall from the portrait, as a pleated curtain. Each half keeps
@@ -85,7 +85,7 @@ function raise(cv: HTMLCanvasElement) {
     gl.uniform1f(u('pleats'), pleats)
 
     const size = () => {
-      const dpr = Math.min(devicePixelRatio, low ? 1.25 : 1.75)
+      const dpr = Math.min(devicePixelRatio, low ? 1.25 : 1.5)
       cv.width = Math.round(cv.clientWidth * dpr)
       cv.height = Math.round(cv.clientHeight * dpr)
       gl.viewport(0, 0, cv.width, cv.height)
@@ -99,7 +99,7 @@ function raise(cv: HTMLCanvasElement) {
     const tick = () => {
       const goal = wallCover()
       const gap = goal - now
-      now = Math.abs(gap) < 0.0015 ? goal : now + gap * 0.22
+      now = Math.abs(gap) < 0.0015 ? goal : now + gap * 0.5
       if (now === drawn) return
       drawn = now
       if (now <= 0.002) {
@@ -131,15 +131,11 @@ export default function Wall() {
     let down: void | (() => void)
     let gone = false
     // Nobody needs the wall until they move.
-    const start = () =>
-      whenFree(() => {
-        if (!gone) down = raise(cv)
-      })
-    if (window.scrollY > 0) start()
-    else window.addEventListener('scroll', start, { once: true, passive: true })
+    warmUp(() => {
+      if (!gone) down = raise(cv)
+    })
     return () => {
       gone = true
-      window.removeEventListener('scroll', start)
       down?.()
     }
   }, [])

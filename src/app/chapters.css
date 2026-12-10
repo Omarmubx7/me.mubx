@@ -1,6 +1,6 @@
 /* 6. The bookshelf */
 .shelf { position: relative; background: #b50c2b; z-index: 1; }
-.motion .shelf { height: 520svh; }
+.motion .shelf { height: 400svh; }
 .shelf .stage { padding: clamp(5rem, 12svh, 8rem) var(--pad) 3rem; background: var(--ribs); }
 .shelf canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; touch-action: pan-y; }
 .shelf.is3d canvas { opacity: 1; }
@@ -84,7 +84,7 @@
 
 /* 8. Achievement */
 .achieve { background: var(--ink); }
-.motion .achieve { height: 440svh; }
+.motion .achieve { height: 340svh; }
 .achieve .stage { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; padding: 0 var(--pad); column-gap: 5vw; }
 .hang { grid-row: 1 / -1; justify-self: center; width: min(100%, 23rem); display: flex; flex-direction: column; align-items: center; transform-origin: 50% -20%; }
 .strap { width: 3.2rem; height: 26svh; background: repeating-linear-gradient(#2b2527 0 3px, #221d1f 3px 6px); clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%); }
@@ -120,7 +120,7 @@
 }
 
 /* 9. Now */
-.now { position: relative; z-index: 35; background: var(--ribs); }
+.now { position: relative; overflow-x: clip; z-index: 35; background: var(--ribs); }
 .gl .now { background: none; }
 .motion .now { min-height: 150svh; display: flex; align-items: flex-end; }
 .now-in { min-height: 100svh; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.5rem, 4svh, 3rem); padding: 6rem var(--pad) clamp(2rem, 5svh, 4rem); background: linear-gradient(transparent, rgb(40 0 10 / .6)); }
@@ -132,7 +132,7 @@
 .now-rest ul { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; font-weight: 600; }
 .now-rest li a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .now-rest li a:hover { text-decoration-thickness: 3px; }
-@media (max-width: 700px) { .now-name { font-size: 21vw; } }
+@media (max-width: 700px) { .now-name { font-size: 20.5vw; } }
 
 /* Plain pages: links, for-ai, 404 */
 .plain { min-height: 100svh; padding: 8rem var(--pad) 5rem; }

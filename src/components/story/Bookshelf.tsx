@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { books } from '@/data/stack'
-import { clamp01, gsap, isLowPower, onProgress, range, useScrollStory } from '@/hooks/useScrollStory'
+import { clamp01, gsap, isLowPower, onProgress, range, useScrollStory, warmUp } from '@/hooks/useScrollStory'
 import type { Shelf } from './shelfScene'
 import { pauseScroll, scrollToY } from './Shell'
 
@@ -48,21 +48,31 @@ export default function Bookshelf() {
     const tick = () => {
       if (seen) shelf?.render()
     }
+    let begun = false
+    const build = async () => {
+      if (begun || dead) return
+      begun = true
+      try {
+        const { createShelf } = await import('./shelfScene')
+        if (dead) return
+        const made = await createShelf(cv, books, isLowPower(), () => close)
+        if (dead) return made.dispose()
+        shelf = made
+        shelf.setProgress(p)
+        setReady(true)
+      } catch {
+        // No 3D here. The plain list is already on the page.
+      }
+    }
+    warmUp(() => void build())
+    // Arriving fast? Then build it now.
+    let close = false
     const near = new IntersectionObserver(
-      async ([e]) => {
+      ([e]) => {
         if (!e.isIntersecting) return
         near.disconnect()
-        try {
-          const { createShelf } = await import('./shelfScene')
-          if (dead) return
-          const made = await createShelf(cv, books, isLowPower())
-          if (dead) return made.dispose()
-          shelf = made
-          shelf.setProgress(p)
-          setReady(true)
-        } catch {
-          // No 3D here. The plain list is already on the page.
-        }
+        close = true
+        build()
       },
       { rootMargin: '150% 0px' },
     )

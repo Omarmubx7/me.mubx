@@ -3,6 +3,7 @@ import {
   MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, SRGBColorSpace, Vector2, WebGLRenderer,
 } from 'three'
 import type { Book } from '@/data/stack'
+import { stillMoment } from '@/hooks/useScrollStory'
 
 const PAPER = '#f4efea'
 const INK = '#1b1718'
@@ -103,7 +104,7 @@ function ribbed(w: number, h: number, ribs: number) {
   return flat
 }
 
-export async function createShelf(cv: HTMLCanvasElement, books: Book[], low: boolean): Promise<Shelf> {
+export async function createShelf(cv: HTMLCanvasElement, books: Book[], low: boolean, hurry: () => boolean): Promise<Shelf> {
   const [logos] = await Promise.all([
     Promise.all(books.map((b) => loadImage(b.logo))),
     document.fonts.load('800 40px "Mona Sans"').catch(() => null),
@@ -117,10 +118,11 @@ export async function createShelf(cv: HTMLCanvasElement, books: Book[], low: boo
   scene.add(new HemisphereLight('#fff4f0', '#5a0a1a', 1.7))
   const sun = new DirectionalLight('#fff', 2.3)
   sun.castShadow = !low
-  sun.shadow.mapSize.set(1024, 1024)
+  sun.shadow.mapSize.set(2048, 1024)
   sun.shadow.radius = 5
   sun.shadow.bias = -0.0006
-  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 5, bottom: -5, near: 1, far: 20 })
+  Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 5, bottom: -5, near: 1, far: 20 })
+  sun.shadow.camera.updateProjectionMatrix()
   scene.add(sun, sun.target)
 
   const gap = 0.035
@@ -138,8 +140,9 @@ export async function createShelf(cv: HTMLCanvasElement, books: Book[], low: boo
   }
   let x = 0
   for (const [i, b] of books.entries()) {
-    // One book per frame, so building the shelf never stalls the scroll.
-    await new Promise(requestAnimationFrame)
+    // One book at a time, between scrolls, so building the shelf never stalls the page.
+    if (hurry()) await new Promise(requestAnimationFrame)
+    else await stillMoment(600)
     const t = Math.min(1.1, 0.36 + b.projects.length * 0.058)
     const h = 2.35 + (((i * 7) % 5) - 2) * 0.07
     const geo = keep(new BoxGeometry(t, h, DEPTH, 8, 1, 1))
@@ -173,7 +176,7 @@ export async function createShelf(cv: HTMLCanvasElement, books: Book[], low: boo
     keep(new MeshStandardMaterial({ color: '#141112', roughness: 0.5 })),
   )
   board.position.set(length / 2, -0.07, 0.1)
-  board.receiveShadow = !low
+  board.castShadow = board.receiveShadow = !low
   scene.add(wall, board)
   // A painted shadow where the real ones are switched off.
   if (low) {
@@ -195,19 +198,19 @@ export async function createShelf(cv: HTMLCanvasElement, books: Book[], low: boo
     scene.add(shade)
   }
 
-  await renderer.compileAsync(scene, camera)
 
   let progress = 0
   let shown = 0
   let active = -1
   let viewW = 6
+  let dirty = true
   const from = () => Math.min(length / 2, viewW * 0.3)
   const span = () => Math.max(0.001, length - from() * 2)
 
   const resize = () => {
     const w = cv.clientWidth
     const h = cv.clientHeight
-    renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1.6 : 1.75))
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
@@ -217,29 +220,41 @@ export async function createShelf(cv: HTMLCanvasElement, books: Book[], low: boo
     camera.position.z = viewH / 2 / tan + DEPTH / 2
     camera.position.y = 1.95
     viewW = viewH * camera.aspect
+    dirty = true
   }
   resize()
+  await renderer.compileAsync(scene, camera)
 
   const ray = new Raycaster()
   const render = () => {
-    shown += (progress - shown) * 0.1
+    const step = progress - shown
+    shown += step * 0.25
     const cx = from() + shown * span()
     camera.position.x = cx
     camera.lookAt(cx, 1.5, 0)
     sun.position.set(cx - 3, 5.5, 6.5)
     sun.target.position.set(cx, 0.8, 0)
+    let busy = Math.abs(step) > 1e-5
     bodies.forEach((b, i) => {
       // Books arrive from the front as the camera gets to them.
       const want = b.x < cx + viewW * 0.36 ? 0 : 1
-      b.drop += (want - b.drop) * 0.07
-      b.pull += ((i === active ? 1 : 0) - b.pull) * 0.14
+      const dd = want - b.drop
+      const dp = (i === active ? 1 : 0) - b.pull
+      if (Math.abs(dd) > 0.001 || Math.abs(dp) > 0.001) busy = true
+      b.drop += dd * 0.1
+      b.pull += dp * 0.16
       const d = b.drop
       b.g.position.set(b.x + d * 0.7, d * 0.55, d * 4 + b.pull * 0.62)
       b.g.rotation.set(b.pull * 0.13 - d * 0.25, d * -0.7, 0)
       b.g.visible = d < 0.985
     })
-    renderer.render(scene, camera)
+    // Nothing moved, nothing to draw.
+    if (busy || dirty) renderer.render(scene, camera)
+    dirty = false
   }
+  // The first draw is the slow one. Do it now, before anyone can see it.
+  await stillMoment(600)
+  render()
 
   return {
     setProgress: (p) => {

@@ -13,7 +13,7 @@ export default function SeventhGrade() {
     const sheets = gsap.utils.toArray<HTMLElement>('.sheet', root)
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: root, start: 'top -55%', end: 'bottom bottom', scrub: 0.6 },
+      scrollTrigger: { trigger: root, start: 'top -55%', end: 'bottom bottom', scrub: true },
     })
     const fall = (el: HTMLElement, at: number, turn: number, from: number) =>
       tl

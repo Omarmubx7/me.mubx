@@ -8,7 +8,7 @@ export default function Achievement() {
     wallOpensOnto(root, 'achievement')
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: root, start: 'top 10%', end: 'bottom bottom', scrub: 0.5,
+      scrollTrigger: { trigger: root, start: 'top 10%', end: 'bottom bottom', scrub: true,
         // The word in the corner goes with it.
         onUpdate: (s) => document.documentElement.classList.toggle('struck', s.progress > 0.6),
       },
@@ -23,7 +23,7 @@ export default function Achievement() {
       .fromTo('.strike', { clipPath: 'inset(-50% 100% -50% 0%)' }, { clipPath: 'inset(-50% 0% -50% 0%)', duration: 0.5 }, 2.2)
       .from('.cert-b', { xPercent: 140, rotation: -16, duration: 0.7, ease: 'power2.out' }, 2.3)
       .from('.ach-b', { opacity: 0, y: 30, duration: 0.4 }, 2.4)
-      .fromTo('.ach-word', { fontWeight: 200, opacity: 0 }, { fontWeight: 900, opacity: 1, duration: 0.8 }, 2.4)
+      .fromTo('.ach-word', { xPercent: -12, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, 2.4)
       .to({}, { duration: 0.4 })
   })
 

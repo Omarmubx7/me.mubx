@@ -8,12 +8,12 @@ export default function Now() {
   const ref = useScrollStory((root) => {
     wallClosesOnto(root, 'now')
     gsap.from('.now-name span', {
-      fontWeight: 200, opacity: 0, yPercent: 30, stagger: 0.05, ease: 'none',
-      scrollTrigger: { trigger: root, start: 'top 25%', end: 'bottom bottom', scrub: 0.4 },
+      opacity: 0, yPercent: 40, stagger: 0.05, ease: 'none',
+      scrollTrigger: { trigger: root, start: 'top 25%', end: 'bottom bottom', scrub: true },
     })
     gsap.from('.now-rest > *', {
       opacity: 0, y: 30, stagger: 0.1, ease: 'none',
-      scrollTrigger: { trigger: root, start: 'top 5%', end: 'bottom bottom', scrub: 0.4 },
+      scrollTrigger: { trigger: root, start: 'top 5%', end: 'bottom bottom', scrub: true },
     })
   })
 

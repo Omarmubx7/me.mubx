@@ -42,6 +42,30 @@ export function whenFree(job: () => void) {
 }
 
 /**
+ * Gets a heavy thing ready early, between scrolls, so it never lands mid-scroll.
+ * Starts at the first sign of life and waits for a still moment.
+ */
+let awake: Promise<void> | undefined
+let moved = 0
+let warmLine: Promise<unknown> = Promise.resolve()
+export function warmUp(job: () => unknown) {
+  awake ??= new Promise((go) => {
+    window.addEventListener('scroll', () => (moved = performance.now()), { passive: true })
+    for (const e of ['pointermove', 'wheel', 'touchstart', 'keydown', 'scroll'])
+      window.addEventListener(e, () => go(), { once: true, passive: true })
+  })
+  const ready = awake
+  warmLine = warmLine.then(() => ready).then(stillMoment).then(job).catch(() => {})
+}
+
+/** Resolves when the page hasn't moved for a moment, or after `most` ms. */
+export async function stillMoment(most?: unknown) {
+  const limit = performance.now() + (typeof most === 'number' ? most : 2500)
+  while (performance.now() - moved < 140 && performance.now() < limit) await new Promise((r) => setTimeout(r, 60))
+  await new Promise<void>((r) => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 120 }) : setTimeout(r, 30)))
+}
+
+/**
  * Gives a chapter its scroll story. `setup` runs once on the client, only when
  * motion is allowed; every GSAP object it creates is cleaned up with it.
  */

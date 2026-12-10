@@ -20,7 +20,7 @@ export const scrollToY = (y: number) => {
 export default function Shell() {
   useEffect(() => {
     if (!motionOn()) return
-    lenis = new Lenis({ anchors: true })
+    lenis = new Lenis({ anchors: true, lerp: 0.13 })
     const raf = (t: number) => lenis?.raf(t * 1000)
     lenis.on('scroll', ScrollTrigger.update)
     gsap.ticker.add(raf)

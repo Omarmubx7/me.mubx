@@ -35,7 +35,7 @@ export default function Split() {
     const run = (axis: 'xPercent' | 'yPercent') => {
       const tl = gsap.timeline({
         defaults: { ease: 'power2.inOut', duration: 1 },
-        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.5 },
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true },
       })
       tl.to({}, { duration: 0.35 })
       for (const step of [1, 2]) {

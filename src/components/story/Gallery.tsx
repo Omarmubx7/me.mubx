@@ -1,7 +1,7 @@
 'use client'
 
 import { galleryProjects, offlineProjects } from '@/lib/projects'
-import { gsap, ScrollTrigger, useScrollStory } from '@/hooks/useScrollStory'
+import { gsap, ScrollTrigger, useScrollStory, warmUp } from '@/hooks/useScrollStory'
 import { scrollToY } from './Shell'
 
 export default function Gallery() {
@@ -23,10 +23,9 @@ export default function Gallery() {
         trigger: root,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 0.4,
+        scrub: true,
         invalidateOnRefresh: true,
         onUpdate: (s) => swing(gsap.utils.clamp(-5, 5, s.getVelocity() / -420)),
-        onScrubComplete: () => swing(0),
       },
     })
     gsap.to(ribs, {
@@ -34,6 +33,19 @@ export default function Gallery() {
       ease: 'none',
       scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true },
     })
+
+    // The wall only swings while it moves.
+    const settle = () => swing(0)
+    ScrollTrigger.addEventListener('scrollEnd', settle)
+    // Pictures are decoded before they're needed.
+    warmUp(() =>
+      Promise.all(
+        [...document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"][decoding]')].map((im) => {
+          im.loading = 'eager'
+          return im.decode().catch(() => {})
+        }),
+      ),
+    )
 
     // Tabbing along the wall walks along the wall.
     const focus = (e: FocusEvent) => {
@@ -47,6 +59,7 @@ export default function Gallery() {
     root.addEventListener('focusin', focus)
     return () => {
       ScrollTrigger.removeEventListener('refreshInit', fit)
+      ScrollTrigger.removeEventListener('scrollEnd', settle)
       root.removeEventListener('focusin', focus)
       root.style.height = ''
     }

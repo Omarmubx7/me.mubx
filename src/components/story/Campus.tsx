@@ -16,10 +16,13 @@ export default function Campus() {
         scrollTrigger: { trigger: slab, start: 'top bottom', end: 'top top', scrub: true },
       })
       if (next)
-        gsap.fromTo(slab.querySelector('.slab-in'), { filter: 'brightness(1)' }, {
-          scale: 0.86, rotationX: 9, yPercent: -7, filter: 'brightness(.45)', ease: 'none', transformOrigin: '50% 0%',
-          scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true },
-        })
+        gsap
+          .timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true },
+          })
+          .to(slab.querySelector('.slab-in'), { scale: 0.86, rotationX: 9, yPercent: -7, transformOrigin: '50% 0%' }, 0)
+          .fromTo(slab.querySelector('.dim'), { opacity: 0 }, { opacity: 0.55 }, 0)
     })
   })
 
@@ -39,6 +42,7 @@ export default function Campus() {
               </a>
             </div>
             <img className="shot" src={p.image} width={1280} height={800} loading="lazy" decoding="async" alt={`${p.name} home screen`} />
+            <span className="dim" aria-hidden="true" />
           </div>
         </article>
       ))}

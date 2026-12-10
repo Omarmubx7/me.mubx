@@ -1,6 +1,6 @@
 'use client'
 
-import { gsap, isLowPower, mix, onProgress, range, smooth, useScrollStory } from '@/hooks/useScrollStory'
+import { gsap, isLowPower, mix, onProgress, range, smooth, useScrollStory, warmUp } from '@/hooks/useScrollStory'
 
 /* A sunflower of dots. Dot 0 is red. The camera pulls back until every dot fits. */
 const VERT = `#version 300 es
@@ -56,8 +56,8 @@ function field(root: HTMLElement, cv: HTMLCanvasElement, progress: () => number)
   const u = (n: string) => gl.getUniformLocation(prog, n)
   const [uGap, uDpr, uTime, uMe, uHalf] = ['gap', 'dpr', 'time', 'me', 'half_'].map(u)
 
-  const total = isLowPower() ? 260000 : 1000000
-  const dpr = Math.min(devicePixelRatio, isLowPower() ? 1.5 : 2)
+  let total = isLowPower() ? 260000 : 1000000
+  const dpr = Math.min(devicePixelRatio, 1.5)
   let diag = 1
   const size = () => {
     cv.width = Math.round(cv.clientWidth * dpr)
@@ -74,9 +74,16 @@ function field(root: HTMLElement, cv: HTMLCanvasElement, progress: () => number)
   let visible = false
   const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
   io.observe(cv)
-  const tick = (t: number) => {
+  let slow = 0
+  const tick = (t: number, dt: number) => {
     if (!visible) return
-    shown += (progress() - shown) * 0.14
+    // Fewer dots if this machine can't keep up.
+    slow = dt > 24 && dt < 200 ? slow + 1 : Math.max(0, slow - 0.25)
+    if (slow > 12 && total > 250000) {
+      total = Math.round(total / 2)
+      slow = 0
+    }
+    shown += (progress() - shown) * 0.35
     const z = smooth(range(shown, 0.06, 0.82))
     // Gap between dots: from "only one fits on screen" to "all of them do".
     const far = (diag * 1.02) / Math.sqrt(total)
@@ -114,11 +121,18 @@ export default function Million() {
     })
 
     let stop: void | (() => void)
+    let begun = false
+    const start = () => {
+      if (begun) return
+      begun = true
+      stop = field(root, cv, () => p)
+    }
+    warmUp(start)
     const near = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return
         near.disconnect()
-        stop = field(root, cv, () => p)
+        start()
       },
       { rootMargin: '120% 0px' },
     )
@@ -126,6 +140,7 @@ export default function Million() {
     return () => {
       st.kill()
       near.disconnect()
+      begun = true
       stop?.()
     }
   })
