@@ -7,6 +7,7 @@ import Million from '@/components/story/Million'
 import Now from '@/components/story/Now'
 import SeventhGrade from '@/components/story/SeventhGrade'
 import Split from '@/components/story/Split'
+import United from '@/components/story/United'
 import Wall from '@/components/story/Wall'
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <Wall />
       <Badge />
       <SeventhGrade />
+      <United />
       <Million />
       <Split />
       <Campus />

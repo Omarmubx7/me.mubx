@@ -20,7 +20,7 @@ const links: { label: string; href: string; out?: boolean; download?: string }[]
   { label: 'LinkedIn', href: siteConfig.links.linkedin, out: true },
   { label: 'GitHub', href: siteConfig.links.github, out: true },
   { label: 'Email', href: `mailto:${siteConfig.author.email}` },
-  { label: 'CV', href: '/cv.pdf', download: 'Omar-Mubaidin-CV.pdf' },
+  { label: 'CV', href: '/Omar-Mubaidin.pdf', download: 'Omar-Mubaidin.pdf' },
 ]
 
 export default function LinksPage() {
