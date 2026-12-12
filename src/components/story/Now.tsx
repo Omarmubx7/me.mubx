@@ -35,7 +35,7 @@ export default function Now() {
             <li><a href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/cv.pdf" download="Omar-Mubaidin-CV.pdf">CV</a></li>
+            <li><a href="/Omar-Mubaidin.pdf" download="Omar-Mubaidin.pdf">CV</a></li>
             <li><a href="/links">All links</a></li>
             <li><a href="/for-ai">For AI assistants</a></li>
           </ul>
