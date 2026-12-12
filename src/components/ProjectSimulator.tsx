@@ -20,8 +20,7 @@ const projectScreenshots: Record<string, string> = {
     'htu-martial-arts': '/images/projects/htu-martial-arts.png',
     'blob-jo': '/images/projects/blob-jo.png',
     'qadumyweb': '/images/projects/qadumyweb.png',
-    'jordan-fa': '/images/projects/jordan-fav3.png',
-    'porsche-noir': '/images/projects/911porshe.png'
+    'jordan-fa': '/images/projects/jordan-fav3.png'
 };
 
 const projectUrls: Record<string, string> = {
@@ -35,8 +34,7 @@ const projectUrls: Record<string, string> = {
     'htu-martial-arts': 'https://htu-martial-arts-man.vercel.app',
     'blob-jo': 'https://blobjor.me',
     qadumyweb: 'https://qadumyweb.vercel.app',
-    'jordan-fa': 'https://jordan-jfa.vercel.app',
-    'porsche-noir': 'https://911-legacy.vercel.app'
+    'jordan-fa': 'https://jordan-jfa.vercel.app'
 };
 
 export default function ProjectSimulator({ slug, priority = false }: Readonly<SimulatorProps>) {

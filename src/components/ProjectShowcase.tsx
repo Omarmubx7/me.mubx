@@ -30,18 +30,11 @@ const techLogos: Record<string, string> = {
 };
 
 const projectScreenshots: Record<string, string> = {
-    trujo: '/images/projects/trujo.png',
     mubxai: '/images/projects/mubxai.png',
     mubxbot: '/images/projects/mubxbot.png',
-    aqabwi: '/images/projects/aqabwi.png',
     'men-only-show': '/images/projects/men-only-show.png',
-    'the-glorious-page': '/images/projects/the-glorious-page.png',
-    'vynex-media': '/images/projects/vynex-media.png',
-    'htu-martial-arts': '/images/projects/htu-martial-arts.png',
-    'blob-jo': '/images/projects/blob-jo.png',
     qadumyweb: '/images/projects/qadumyweb.png',
-    'jordan-fa': '/images/projects/jordan-fav3.png',
-    'porsche-noir': '/images/projects/911porshe.png',
+    'jordan-fa': '/images/projects/jordan-fav3.png'
 };
 
 function SlideContent({ project, priority = true }: { project: Project; priority?: boolean }) {

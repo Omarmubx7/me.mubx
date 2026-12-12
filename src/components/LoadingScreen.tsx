@@ -40,7 +40,7 @@ function generatePauses() {
   return pauses;
 }
 
-const LOAD_MS = 3800;
+const LOAD_MS = 1200;
 
 type Phase = 'loading' | 'greeting' | 'scroll-hint' | 'entering' | 'done';
 
@@ -136,6 +136,11 @@ export default function LoadingScreen() {
     }, 1100);
   }, [phase, setBooted]);
 
+  // Never gate the site behind a scroll or key press: open automatically.
+  useEffect(() => {
+    if (phase === 'scroll-hint') handleEnter();
+  }, [phase, handleEnter]);
+
   // Listen for scroll / keys during scroll-hint
   useEffect(() => {
     if (phase !== 'scroll-hint') return;
@@ -202,8 +207,8 @@ export default function LoadingScreen() {
       } else {
         setCount(100);
         setBar(1);
-        setTimeout(() => setPhase('greeting'), 500);
-        setTimeout(() => setPhase('scroll-hint'), 2700);
+        setTimeout(() => setPhase('greeting'), 150);
+        setTimeout(() => setPhase('scroll-hint'), 600);
       }
     };
     rafRef.current = requestAnimationFrame(tick);

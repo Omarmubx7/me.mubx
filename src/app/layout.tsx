@@ -2,9 +2,7 @@ import type { Metadata } from 'next'
 import 'lenis/dist/lenis.css'
 import './globals.css'
 import ClientLayout from '@/components/ClientLayout'
-import Navbar from '@/components/Navbar'
-import SocialSidebar from '@/components/SocialSidebar'
-import FloatingLogo from '@/components/FloatingLogo'
+import StudioNav from '@/components/studio/StudioNav'
 import LoadingScreen from '@/components/LoadingScreen'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import JsonLd from '@/components/JsonLd'
@@ -13,10 +11,10 @@ import { LanguageProvider } from '@/context/LanguageContext'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://me.mubx.dev'),
-  applicationName: 'Omar Mubaidin',
-  title: 'Omar Mubaidin — Web Developer & AI Engineer in Amman, Jordan',
+  applicationName: 'MUBX Studio',
+  title: 'MUBX Studio — Websites that load fast, look clean, and convert',
   description:
-    'Omar Mubaidin builds AI-powered products and web experiences that ship, scale, and solve real problems. Web developer & AI engineer based in Amman, Jordan.',
+    'MUBX Studio is a small team in Amman, Jordan, founded in 2025. We build fast, clean websites that convert, and the automation and AI tools behind them.',
   keywords: [
     'Omar Mubaidin',
     'عمر مبيضين',
@@ -47,11 +45,11 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Omar Mubaidin — Web Developer & AI Engineer in Amman, Jordan',
+    title: 'MUBX Studio — Websites that load fast, look clean, and convert',
     description:
       'Omar builds AI-powered products and web experiences that ship, scale, and solve real problems.',
     url: 'https://me.mubx.dev',
-    siteName: 'Omar Mubaidin — Portfolio',
+    siteName: 'MUBX Studio',
     locale: 'en_US',
     type: 'website',
     images: [
@@ -59,7 +57,7 @@ export const metadata: Metadata = {
         url: 'https://me.mubx.dev/og-images.png',
         width: 1200,
         height: 630,
-        alt: 'Omar Mubaidin — Web Developer & AI Engineer in Amman, Jordan',
+        alt: 'MUBX Studio — Websites that load fast, look clean, and convert',
       },
     ],
   },
@@ -67,7 +65,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@omarmubx',
     creator: '@omarmubx',
-    title: 'Omar Mubaidin — Web Developer & AI Engineer in Amman, Jordan',
+    title: 'MUBX Studio — Websites that load fast, look clean, and convert',
     description:
       'Omar builds AI-powered products and web experiences that ship, scale, and solve real problems.',
     images: ['https://me.mubx.dev/og-images.png'],
@@ -84,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   const isProd = process.env.NODE_ENV === 'production'
-  const bootSkipScript = `(function(){try{var ua=navigator.userAgent.toLowerCase();var bot=/lighthouse|chrome-lighthouse|googlebot|bingbot|yandexbot|baiduspider|headlesschrome|speed insights|insights/i.test(ua);var automated=navigator.webdriver||window.location.search.indexOf('lighthouse')>-1||!!window._lighthouse;var local=window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1'||window.location.port!=='';var seen=false;try{seen=sessionStorage.getItem('mubx-loaded')==='true'}catch(e){}if(bot||automated||(${isProd}&&!local&&seen)){document.documentElement.setAttribute('data-boot-skip','')}}catch(e){})();`
+  const bootSkipScript = `(function(){try{var ua=navigator.userAgent.toLowerCase();var bot=/lighthouse|chrome-lighthouse|googlebot|bingbot|yandexbot|baiduspider|headlesschrome|speed insights|insights/i.test(ua);var automated=navigator.webdriver||window.location.search.indexOf('lighthouse')>-1||!!window._lighthouse;var local=window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1'||window.location.port!=='';var seen=false;try{seen=sessionStorage.getItem('mubx-loaded')==='true'}catch(e){}if(bot||automated||(${isProd}&&!local&&seen)){document.documentElement.setAttribute('data-boot-skip','')}}catch(e){}})();`
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -95,7 +93,7 @@ export default function RootLayout({
         </noscript>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/brand-icon.png" />
-        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="manifest" href="/manifest.json" />
         <link rel="alternate" type="text/plain" hrefLang="en" href="/llms.txt" title="LLM context" />
         <link rel="alternate" type="text/plain" hrefLang="en" href="/llms-full.txt" title="LLM context (extended)" />
         <meta name="theme-color" content="#FF2E2E" />
@@ -111,36 +109,24 @@ export default function RootLayout({
           </a>
           <LanguageProvider>
           <ScrollSpyProvider>
-            <Navbar />
-            <SocialSidebar />
-            <FloatingLogo />
+            <StudioNav />
             <ScrollProgress />
           <JsonLd
             data={{
               '@context': 'https://schema.org',
-              '@type': 'Person',
-              name: 'Omar Mubaidin',
+              '@type': 'Organization',
+              name: 'MUBX Studio',
               alternateName: 'MUBX',
               url: 'https://me.mubx.dev',
-              image: 'https://me.mubx.dev/og-images.png',
-              jobTitle: 'Web Developer & AI Engineer',
+              logo: 'https://me.mubx.dev/brand-icon.png',
+              foundingDate: '2025',
               description:
-                'Omar builds AI-powered products and web experiences that ship, scale, and solve real problems.',
-              worksFor: {
-                '@type': 'Organization',
-                name: 'MUBX',
-                url: 'https://mubx.dev',
-              },
+                'A small team in Amman, Jordan building fast, clean websites that convert, and the automation and AI tools behind them.',
+              founder: { '@type': 'Person', name: 'Omar Mubaidin' },
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Amman',
                 addressCountry: 'JO',
-              },
-              alumniOf: {
-                '@type': 'CollegeOrUniversity',
-                name: 'Al Hussein Technical University (HTU)',
-                alternateName: 'HTU',
-                url: 'https://htu.edu.jo',
               },
               sameAs: [
                 'https://github.com/Omarmubx7',
@@ -150,13 +136,9 @@ export default function RootLayout({
               knowsAbout: [
                 'Web Development',
                 'Web Design',
-                'Programming',
-                'Affordable Web Development',
                 'Next.js, React & TypeScript',
-                'Full-Stack Development',
-                'AI Engineering & AI-Powered Products',
-                'E-commerce & Payment Integration (Zain Cash, CliQ)',
-                'Web Performance Optimization & Technical SEO',
+                'Automation & AI Tools',
+                'Web Performance Optimization',
               ],
             }}
           />

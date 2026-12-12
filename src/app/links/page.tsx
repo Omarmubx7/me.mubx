@@ -62,7 +62,36 @@ type PillLink = {
 };
 
 const pillLinks: PillLink[] = [
-    { label: 'Website', href: '/', icon: Globe },
+    {
+        label: 'MUBX Studio',
+        href: 'https://mubx.dev',
+        icon: Globe,
+        external: true,
+    },
+    {
+        label: 'Portfolio',
+        href: 'https://me.mubx.dev',
+        icon: Globe,
+        external: true,
+    },
+    {
+        label: 'Links Hub',
+        href: 'https://links.mubx.dev',
+        icon: Globe,
+        external: true,
+    },
+    {
+        label: 'MUBXAI',
+        href: 'https://ai.mubx.dev',
+        icon: Globe,
+        external: true,
+    },
+    {
+        label: 'MUBXbot',
+        href: 'https://bot.mubx.dev',
+        icon: Globe,
+        external: true,
+    },
     {
         label: 'Instagram',
         href: 'https://www.instagram.com/mubx.dev?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',

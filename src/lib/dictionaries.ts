@@ -313,66 +313,6 @@ export const dictionary = {
                 }
             }
         },
-        reviews: {
-            title: 'What My Clients',
-            titleHighlight: 'Say About Working With Me',
-            list: [
-                {
-                    client: 'Mahmoud Hussam',
-                    role: 'Agency Lead @ Vynex Media',
-                    project: 'Agency Landing Page',
-                    year: 'Jan 2024',
-                    outcome: 'Vynex Media +20% leads in first month',
-                    text: "Omar helped us launch faster and look more professional by building a high-performance landing page. He was reliable, proactive, and delivered on time.",
-                    linkLabel: "View on Instagram"
-                },
-                {
-                    client: 'Ali Hiasat',
-                    role: 'Club Manager @ HTU Martial Arts',
-                    project: 'Club Management System',
-                    year: 'Feb 2025',
-                    outcome: 'Club Portal Managed 100+ students',
-                    text: "Our old process for members was messy; after Omar’s system, managing bookings and payments became seamless. I’d recommend him to any club that needs solid web systems.",
-                    linkLabel: "Visit HTU.edu.jo"
-                },
-                {
-                    client: 'Hassan Emad',
-                    role: 'Founder @ BloB.JO',
-                    project: 'E-commerce Store',
-                    year: 'Jan 2025',
-                    outcome: 'BloB Store 200% online sales boost',
-                    text: "Customers can now explore designs and track orders online, turning what used to be manual communication into a smoother digital flow. The print-on-demand store he built is a game changer.",
-                    linkLabel: "Visit BloB.JO"
-                },
-                {
-                    client: "Majd",
-                    role: "Founder @ The Glorious",
-                    project: "Artistic Bio Link",
-                    year: "Feb 2025",
-                    outcome: "The Glorious High-end brand integration",
-                    text: "Omar transformed our social presence with a custom bio link that perfectly captures our aesthetic. It's fast, beautiful, and much more professional than standard tools.",
-                    linkLabel: "Follow Majd"
-                },
-                {
-                    client: "Abdallah Alfayoumi",
-                    role: "Founder @ Aqabwi",
-                    project: "Photography Portfolio",
-                    year: "Feb 2025",
-                    outcome: "Aqabwi Cinematic portfolio launch",
-                    text: "Working with Omar was a game-changer for my photography business. He built a high-performance portfolio that truly showcases my work with stunning detail and speed.",
-                    linkLabel: "View Aqabwi"
-                },
-                {
-                    client: "Men Only Show Lead",
-                    role: "Founder @ Men Only Show",
-                    project: "Podcast Platform",
-                    year: "Feb 2025",
-                    outcome: "Men Only Show Arab world's first platform",
-                    text: "Omar delivered a high-quality platform that perfectly matches the scale and vision of our show. The performance and design are top-notch.",
-                    linkLabel: "Visit Show"
-                }
-            ]
-        },
         projects: {
             titleStart: 'Featured Web Development',
             titleHighlight: 'Projects',

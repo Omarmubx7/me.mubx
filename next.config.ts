@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const isProd = process.env.NODE_ENV === 'production';
+
 const nextConfig: NextConfig = {
   // Enable static export for Cloudflare Pages
   output: 'export',
@@ -65,34 +67,40 @@ const nextConfig: NextConfig = {
           }
         ]
       },
-      // Aggressive caching for static assets
-      {
-        source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-      {
-        source: '/images/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-      {
-        source: '/fonts/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
+      // Aggressive caching for static assets. Production only: in `next dev` the chunk
+      // filenames never change, so an immutable year-long cache serves stale chunks against
+      // fresh HTML and crashes hydration ("Lazy element type must resolve to a class or function").
+      ...(isProd
+        ? [
+                {
+                  source: '/_next/static/:path*',
+                  headers: [
+                    {
+                      key: 'Cache-Control',
+                      value: 'public, max-age=31536000, immutable',
+                    },
+                  ],
+                },
+                {
+                  source: '/images/:path*',
+                  headers: [
+                    {
+                      key: 'Cache-Control',
+                      value: 'public, max-age=31536000, immutable',
+                    },
+                  ],
+                },
+                {
+                  source: '/fonts/:path*',
+                  headers: [
+                    {
+                      key: 'Cache-Control',
+                      value: 'public, max-age=31536000, immutable',
+                    },
+                  ],
+                },
+        ]
+        : []),
     ]
   },
   // Optimize production builds

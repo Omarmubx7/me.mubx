@@ -57,7 +57,8 @@ export default function ScrollProgress() {
               className="stroke-white/10 fill-none"
               strokeWidth="3"
             />
-            <motion.circle
+            {/* plain circle: motion.circle kept the first offset and never redrew */}
+            <circle
               cx="30"
               cy="30"
               r={radius}

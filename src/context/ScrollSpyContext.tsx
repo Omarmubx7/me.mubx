@@ -5,9 +5,11 @@ import { useScrollSpy } from '@/hooks/useScrollSpy';
 
 const SECTION_IDS = [
     'hero',
-    'about',
-    'projects',
-    'tech-stack',
+    'bridge',
+    'automate',
+    'answers',
+    'convert',
+    'process',
     'contact',
 ] as const;
 

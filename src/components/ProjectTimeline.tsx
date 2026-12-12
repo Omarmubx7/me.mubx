@@ -50,7 +50,6 @@ const getFilterCategory = (slug: string): string => {
         case 'the-glorious-page':
         case 'vynex-media':
         case 'jordan-fa':
-        case 'porsche-noir':
             return 'creative';
         default:
             return '';
