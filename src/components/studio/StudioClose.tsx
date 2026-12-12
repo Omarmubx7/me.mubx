@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
+import Wordmark from '@/components/Wordmark'
 
 const CALENDLY = 'https://calendly.com/omarmubaidincs/30min'
 const EMAIL = 'mailto:omarmubaidincs@gmail.com'
@@ -28,7 +29,9 @@ export default function StudioClose() {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="text-center"
         >
-          <p className="text-xs uppercase tracking-[0.2em] text-white/40">Partner with MUBX</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+            Partner with <Wordmark className="ml-1 align-[-0.1em]" />
+          </p>
           <h2 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,6vw,5rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[#EDE8E4]">
             Tell us the problem.
             <span className="block text-white/45">We&rsquo;ll shape the fix.</span>
@@ -50,7 +53,9 @@ export default function StudioClose() {
         </motion.div>
 
         <footer className="mt-28 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40 md:flex-row">
-          <span>© MUBX Studio · Founded 2025 · Amman, Jordan</span>
+          <span>
+            © <Wordmark className="mx-0.5 align-[-0.1em]" /> Studio · Founded 2025 · Amman, Jordan
+          </span>
           <nav className="flex gap-6">
             {links.map((l) => (
               <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">

@@ -1,5 +1,6 @@
 'use client'
 
+import Wordmark from '@/components/Wordmark'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -32,7 +33,7 @@ export default function StudioNav() {
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 md:px-12">
         <Link href="/" className="flex items-center gap-3" aria-label="MUBX Studio home">
-          <span className="text-sm font-semibold tracking-[0.2em] text-[#EDE8E4]">MUBX</span>
+          <Wordmark className="text-[15px] text-[#EDE8E4]" />
           <span className="hidden text-[11px] uppercase tracking-[0.22em] text-white/50 sm:block">Studio</span>
         </Link>
 

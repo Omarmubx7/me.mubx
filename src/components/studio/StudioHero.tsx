@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useBoot } from '@/context/BootContext'
+import Wordmark from '@/components/Wordmark'
 
 const CALENDLY = 'https://calendly.com/omarmubaidincs/30min'
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -53,7 +54,10 @@ export default function StudioHero({ shipped }: { shipped: number }) {
           className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.28em] text-white/55"
         >
           <span className="h-px w-8 bg-[#FF2E2E]" />
-          MUBX Studio
+          <span className="flex items-center gap-2">
+            <Wordmark />
+            Studio
+          </span>
           <span className="text-white/25">/</span>
           Founded 2025
         </motion.p>
