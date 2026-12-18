@@ -12,7 +12,7 @@ Omar has been coding since seventh grade (2016), starting with the Hour of Code 
 - [MUBX studio](https://mubx.dev/): the studio, with its services and prices
 - [MUBXAI](https://ai.mubx.dev/): free GPA calculator and course tracker for HTU students
 - [MUBXbot](https://bot.mubx.dev/): assistant for finding HTU faculty contacts and office hours
-- [HTU Bridge](https://bridge.mubx.dev/): browser extension that turns an HTU eLearning course into one study file
+- [CourseLens](https://courselens.mubx.dev/): browser extension that lets your AI see your Moodle eLearning course, with video transcripts and a tutor brief
 
 ## Contact
 

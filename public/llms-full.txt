@@ -17,7 +17,7 @@ Omar Mubaidin (Arabic: عمر مبيضين) is a web developer based in Amman, J
 
 - MUBXAI (https://ai.mubx.dev): free GPA calculator and course tracker for HTU students.
 - MUBXbot (https://bot.mubx.dev): assistant for finding HTU faculty contact details and office hours.
-- HTU Bridge (https://bridge.mubx.dev): browser extension that turns an HTU eLearning course into one study file. On Firefox Add-ons.
+- CourseLens (https://courselens.mubx.dev): browser extension that lets your AI see your Moodle eLearning course, with video transcripts and a tutor brief. Tested at HTU, the University of Jordan and Zarqa University. On Firefox Add-ons.
 - QadumyWeb (https://qadumyweb.pages.dev): portfolio for Ahmad Al-Qaddomy, a marketer and content creator in Jordan.
 - Jordan FA (https://jordan-fa.pages.dev): a site about Jordan's first World Cup, 2026.
 - Porsche Noir (https://911-legacy.pages.dev): a personal 3D page about the Porsche 911.
